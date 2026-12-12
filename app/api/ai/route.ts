@@ -1,4 +1,3 @@
-import { env } from 'cloudflare:workers';
 import { db, identity, protect, responseError, entity, HttpError } from '@/lib/server';
 import { AIError, AI_RESERVE_SQL, readAIRequest, requestAI, type AISource } from '@/lib/ai';
 
@@ -16,7 +15,7 @@ export async function POST(req: Request) {
         throw new HttpError(400, 'Select a goal, ask, proof page or collection.');
       }
     }
-    const apiKey = (env as unknown as { OPENAI_API_KEY?: string }).OPENAI_API_KEY;
+    const apiKey = process.env.OPENAI_API_KEY;
     if (!apiKey?.trim()) {
       throw new HttpError(503, 'Live AI is not connected. Your selected text is kept; editable templates remain available.');
     }
