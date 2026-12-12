@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Suhba · صُحبة",
-  metadataBase: new URL("https://suhba.hub71-hackat-7654.chatgpt.site"),
+  metadataBase: new URL(process.env.AUTH_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")),
   alternates: { canonical: "/" },
   description: "Move, settle and build your future in Abu Dhabi with grounded evidence and private goal workspaces.",
   other: {

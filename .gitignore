@@ -53,3 +53,9 @@ next-env.d.ts
 
 # Private multiuser QA fixture harness: contains controlled identities and synthetic evidence.
 /tests/integration.py
+
+# Local libSQL development databases
+*.db
+*.db-shm
+*.db-wal
+!.env.example
